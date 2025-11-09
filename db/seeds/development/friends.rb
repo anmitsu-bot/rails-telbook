@@ -5,3 +5,4 @@ gnames = ["太郎", "二郎", "花子"]
         name: "#{fnames[idx % 4 ]} #{gnames[ idx % 3 ]}"
     )
 end
+puts "Done!"
