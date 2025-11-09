@@ -14,7 +14,16 @@
       <header>
         <%= render "shared/header" %>
       </header>
-      <%= yield %>
+      <main>
+        <% if flash.notice %>
+          <p class = "notice"><%= flash.notice %></p>
+        <% end %>
+        
+        <%= yield %>
+      </main>
+      <footer>
+      <%= render "shared/footer" %>
+      </footer>
     </div>
   </body>
 </html>

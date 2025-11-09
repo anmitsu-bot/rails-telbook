@@ -1,13 +1,13 @@
 class FriendsController < ApplicationController
 
     def index
-        @friends = Friend.all.order(:id)
+        @friends = Friend.order(:id)
     end
     def new
-
+        @friend = Friend.new()
     end
     def edit
-
+        @friend = Friend.find(params[:id])
     end
     def create
 
