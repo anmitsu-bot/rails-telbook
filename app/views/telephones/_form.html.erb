@@ -1,0 +1,8 @@
+<%= render "shared/errors", obj: @telephone %>
+<table class = "attr" >
+    <tr>
+        <th><%= form.label :name, "電話番号" %></th>
+        <td><%= form.text_field :number, size: 50 %></td>
+        <td><%= form.check_box :mobile %>📱</td>
+    </tr>
+</table>

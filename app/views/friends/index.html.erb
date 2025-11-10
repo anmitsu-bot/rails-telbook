@@ -15,7 +15,7 @@
     <tbody>
       <% @friends.each do |friend| %>
         <tr>
-          <td><%= link_to friend.name , :root %></td>
+          <td><%= link_to friend.name , new_friend_telephone_path(friend) %></td>
           <td>
             <%= link_to "edit", [:edit, friend] %> |
             <%= link_to "delete", friend, method: :delete,

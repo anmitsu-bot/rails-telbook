@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_11_08_005511) do
+ActiveRecord::Schema[7.0].define(version: 2025_11_10_041449) do
   create_table "friends", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -18,10 +18,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_11_08_005511) do
   end
 
   create_table "telephones", force: :cascade do |t|
-    t.string "number", null: false
-    t.boolean "mobile", null: false
+    t.string "number"
+    t.boolean "mobile"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "friend_id", null: false
+    t.index ["friend_id"], name: "index_telephones_on_friend_id"
   end
 
+  add_foreign_key "telephones", "friends"
 end

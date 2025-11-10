@@ -1,3 +1,5 @@
 class Telephone < ApplicationRecord
-    belong_to :person, class_name: "Friend", foreign_key: "friend_id"
+    belongs_to :friend
+
+    scope :mine, -> (friend_id){ where(friend_id: friend_id) }
 end

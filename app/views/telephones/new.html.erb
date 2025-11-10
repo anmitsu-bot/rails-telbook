@@ -1,0 +1,25 @@
+<% @page_title = "電話番号情報" %>
+<h1><%= @page_title %></h1>
+
+<table class="list">
+  <tbody>
+    <% @tele_num.each do |num| %>
+      <tr>
+        <td><%= num.number %></td>
+        <% if num.mobile %>
+          <td>
+            📱
+          </td>
+        <% end %>
+        <td>
+          <%= link_to "delete" , friend_telephone_path(@friend, num) , method: :delete,
+            data: { confirm: "本当に削除しますか?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= form_for @telephone, as: :telephone,url: friend_telephones_path(@friend) do |form| %>
+  <%= render "form", form: form %>
+  <div><%= form.submit %></div>
+<% end %>
