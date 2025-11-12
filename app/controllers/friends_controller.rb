@@ -1,7 +1,7 @@
 class FriendsController < ApplicationController
 
     def index
-        @friends = Friend.order(:id)
+        @friends = Friend.order(:id).page(params[:page]).per(10)
     end
     def new
         @friend = Friend.new()
